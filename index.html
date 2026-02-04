@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #1a1a1a;
+    }
+
+    /* Background hearts */
+    .bg-heart {
+      position: absolute;
+      animation: floatBg 12s linear infinite;
+      opacity: 0.35;
+    }
+
+    @keyframes floatBg {
+      0% {
+        transform: translateY(110vh) rotate(0deg);
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+      }
+    }
+
+    /* Main card */
+    .card {
+      width: 85%;
+      max-width: 700px;
+      min-height: 70%;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 40px;
+      padding: 50px 30px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 42px;
+      color: #e91e63;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 26px;
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .question {
+      font-size: 40px;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      position: relative;
+    }
+
+    button {
+      font-size: 28px;
+      padding: 22px 55px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    #yes {
+      background: #e91e63;
+      color: white;
+      box-shadow: 0 15px 30px rgba(233,30,99,0.4);
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background: #eee;
+      position: absolute;
+    }
+
+    .message {
+      display: none;
+      font-size: 32px;
+      margin-top: 35px;
+      color: #e91e63;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>💖 Fatoma 💖</h1>
+
+    <p>
+      You are not just my favorite person…  
+      you are my favorite feeling 🥹💞
+    </p>
+
+    <div class="question">
+      Will you be my Valentine? 🌹
+    </div>
+
+    <div class="buttons">
+      <button id="yes">Yes 💘</button>
+      <button id="no">No 😅</button>
+    </div>
+
+    <div class="message" id="message">
+      Yaaaay 😍💖  
+      I knew your heart would choose mine ❤️
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+
+    // move NO button every time
+    function moveNo() {
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+    });
+
+    // background hearts
+    const hearts = ["💗","❤️","💖","💘","💕"];
+
+    function createBgHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("bg-heart");
+      heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 40 + 20) + "px";
+      heart.style.animationDuration = (Math.random() * 6 + 8) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 14000);
+    }
+
+    setInterval(createBgHeart, 250);
+  </script>
+
+</body>
+</html>
